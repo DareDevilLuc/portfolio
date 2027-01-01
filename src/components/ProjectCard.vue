@@ -21,14 +21,19 @@ defineProps<{
 
         </div>
         <div class="project-links">
-          <a :href="project.link.github" target="_blank" style="text-decoration: none; color: inherit;">
+          <a v-if="project.link.github" :href="project.link.github" target="_blank" style="text-decoration: none; color: inherit;">
             <div class="link-github" >
               <i class="devicon-github-original"></i> <span>Github</span>
             </div>
           </a>
-          <a :href="project.link.vercel" target="_blank" style="text-decoration: none; color: inherit;">
+          <a  v-if="project.link.vercel" :href="project.link.vercel" target="_blank" style="text-decoration: none; color: inherit;">
             <div class="link-vercel">
               <i class="devicon-vercel-original"></i> <span>Vercel</span>
+            </div>
+          </a>
+          <a v-if="project.link.itch" :href="project.link.itch" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="link-itch">
+              <span>Play the game</span>
             </div>
           </a>
         </div>
@@ -58,6 +63,16 @@ defineProps<{
   width: fit-content;
 }
 
+.link-itch {
+  background-color: #985caa;
+  padding: 1rem;
+  border-radius: 25px;
+  border-color: gray;
+  border-style: solid;
+  border-width: 1px;
+  cursor: pointer;
+}
+
 .link-github{
   background-color: #24292F;
   padding: 1rem;
@@ -79,7 +94,7 @@ defineProps<{
   transition: 0.25s ease;
 }
 
-.link-github:hover , .link-vercel:hover {
+.link-github:hover , .link-vercel:hover, .link-itch:hover{
   background-color: #A78BFA;
 }
 
@@ -136,6 +151,7 @@ defineProps<{
 .project-image{
   width: 100%;
   min-height: 15rem;
+  max-height: 15rem;
   border-radius: 16px;
   display: block;
 }
