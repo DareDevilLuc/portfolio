@@ -14,12 +14,15 @@ defineProps<{
       <h3 class="project-title">{{project.title}}</h3>
       <p class="project-description">{{project.description}}</p>
       <div class="project-tags-links">
+
         <div class="project-tags">
+
           <li v-for="tag in project.tags" :key="tag.name" class="tag">
             <i :class="tag.icon"></i>
           </li>
 
         </div>
+
         <div class="project-links">
           <a v-if="project.link.github" :href="project.link.github" target="_blank" style="text-decoration: none; color: inherit;">
             <div class="link-github" >
@@ -44,6 +47,8 @@ defineProps<{
 
 <style scoped>
 .projects-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid #C678DD;
   border-radius: 16px;
   min-height: 25rem;
@@ -65,27 +70,29 @@ defineProps<{
 
 .link-itch {
   background-color: #985caa;
-  padding: 1rem;
+  padding: 0.5rem;
   border-radius: 25px;
   border-color: gray;
   border-style: solid;
   border-width: 1px;
   cursor: pointer;
+  transition: 0.25s ease;
 }
 
 .link-github{
   background-color: #24292F;
-  padding: 1rem;
+  padding: 0.5rem;
   border-radius: 25px;
   border-color: gray;
   border-style: solid;
   border-width: 1px;
   cursor: pointer;
+  transition: 0.25s ease;
 }
 
 .link-vercel{
   background-color: #171717;
-  padding: 1rem;
+  padding: 0.5rem;
   border-radius: 25px;
   border-color: gray;
   border-style: solid;
@@ -130,6 +137,9 @@ defineProps<{
 }
 
 .project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   color: white;
   padding: 1rem;
 }
@@ -137,8 +147,10 @@ defineProps<{
 .project-tags-links {
   display: flex;
   list-style: none;
-  margin: 0;
+  flex: 1;
+  margin-top: auto;
   gap: 1rem;
+  align-items: flex-end;
   justify-content: space-between;
 }
 
