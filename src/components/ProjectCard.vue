@@ -127,12 +127,13 @@ defineProps<{
 }
 
 .project-title {
-  font-size: 3rem;
+  font-size: 1.9rem;
   margin: 0;
 }
 
 .project-description {
-  font-size: 1.5rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
   color: #9ea1ba;
 }
 
