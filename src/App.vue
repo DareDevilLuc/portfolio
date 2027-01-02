@@ -10,7 +10,7 @@ import Contact from './components/Contact.vue';
 
 <template>
   <div class="app">
-    <Navbar />
+    <!-- <Navbar /> -->
     <HeroSection/>
     <About/>
     <Projects/>

@@ -119,7 +119,7 @@ defineProps<{
 }
 
 .tag + .tag {
-  margin-left: -0.5rem;
+  margin-left: -1rem;
 }
 
 .tag i{

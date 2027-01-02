@@ -7,28 +7,24 @@ import { projects } from '@/composables/projects';
 
 <template>
   <section class="projects-section">
-    <div class="projects-content">
-      <div class="projects-title">
-        Projects
-      </div>
+    <div class="projects-title">
+      Projects
+    </div>
 
-      <div class="projects-grid">
-        <ProjectCard v-for="project in projects" 
-        :key="project.title" 
-        :project="project"/>
+    <div class="row g-4 projects-grid d-flex justify-content-center">
+      <ProjectCard v-for="project in projects" 
+      :key="project.title" 
+      :project="project"
+      class="col-10 col-md-4"/>
 
-      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 
-.projects-section{
-  padding: 4rem 8rem;
-}
 
-.projects-content {
+.projects-section {
   display: flex;
   flex-direction: column;
   gap: 3rem;
@@ -44,10 +40,9 @@ import { projects } from '@/composables/projects';
 }
 
 .projects-grid{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1100px;
   gap: 1.5rem;
-  width: 55%;
   align-self: center;
 }
 

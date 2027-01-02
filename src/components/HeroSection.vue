@@ -1,24 +1,37 @@
 <script setup lang="ts">
 </script>
 
+
 <template>
+  <section class="hero-section container-fluid justify-content-center">
+    <div class="row align-items-center justify-content-evenly">
 
-  <div class="hero-section">
-    <div class="hero-content">
-      <p class="intro">An aspiring Software Engineer</p>
-      <h1>
-        Hello, I am
-        <span>Kyle</span>
-        <span>Casirayan</span>
-      </h1>
-      <p class="description">3rd Year BSCS Student @ University of the Philippines Cebu | Philippines</p>
+      <!-- Hero Text -->
+      <div class="hero-content col-12 col-md-6">
+        <p class="intro">An aspiring Software Engineer</p>
+
+        <h1>
+          Hello, I am
+          <span>Kyle</span>
+          <span>Casirayan</span>
+        </h1>
+
+        <p class="description">
+          3rd Year BSCS Student @ University of the Philippines Cebu | Philippines
+        </p>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="hero-image-wrapper col-10 col-md-5">
+        <img
+          src="/images/me.jpg"
+          class="hero-image"
+          alt="Kyle Casirayan"
+        >
+      </div>
+
     </div>
-
-    <div class="hero-image-wrapper">
-      <img src="/images/me.jpg" class="hero-image">
-    </div>
-  </div>
-
+  </section>
 </template>
 
 <style scoped>
@@ -26,8 +39,8 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
   animation: fadeInUp 1s ease-in-out;
+  overflow-x: clip;
 }
 
 .hero-content {
@@ -36,9 +49,9 @@
 }
 
 .hero-content h1 {
-  font-size: 6rem;
+  font-size: clamp(2.5rem, 5vw, 6rem);
   color: white;
-  margin: 0 0;
+  margin: 0;
 }
 
 .hero-content span {
@@ -60,16 +73,17 @@
 
 .hero-image-wrapper {
   position: relative;
-  width: 30rem;
-  height: 30rem;
+  aspect-ratio: 1 / 1;
+  max-width: 30rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-inline: auto;
 }
 
 .hero-image {
-  width: 28rem;
-  height: 28rem;
+  width: 93%;
+  height: 93%;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -98,15 +112,46 @@
   }
 }
 
-@keyframes fadeInUp{
-  from{
+@keyframes fadeInUp {
+  from {
     opacity: 0;
     transform: translateY(50px);
   }
-  to{
+
+  to {
     opacity: 1;
-    transform: translateY(0px);
+    transform: translateY(0);
   }
 }
 
+/* Mobile adjustments */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-content {
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .intro {
+    font-size: 1rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .hero-image-wrapper {
+    margin-top: 1rem;
+    width: 80%;
+  }
+}
 </style>
+

@@ -10,7 +10,7 @@
         <p>
           I'm a Computer Science student passionate about software development
           and building useful applications. I enjoy learning new technologies
-          and turning ideas into working projects. I enjoy solving problems and
+          and turning ideas into working projects. I also enjoy solving problems and
           applying it into my projects. I am passionate about programming and Computer
           Science as a whole.
         </p>
@@ -32,6 +32,18 @@
   gap: 3rem;
 }
 
+@media(max-width: 767.98px){
+  .about-title{
+    color: #C678DD;
+    font-size: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+  }
+}
+
 
 .about-title {
   color: #C678DD;
@@ -51,7 +63,6 @@
 }
 
 .about-paragraph p{
-  margin: 0 0;
   text-align: center;
 }
 </style>
